@@ -1,0 +1,156 @@
+.bid-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Light mode subtler top bid indicator per requirements */
+[data-theme="light"] .bid-card.top-bid {
+  border-left: 4px solid var(--color-primary);
+  border-color: var(--color-border); /* reset other borders */
+}
+
+/* Dark mode full border glow per requirements */
+[data-theme="dark"] .bid-card.top-bid {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px rgba(108, 99, 255, 0.2);
+}
+
+.bid-influencer-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.influencer-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  flex-shrink: 0;
+}
+
+.influencer-details {
+  flex: 1;
+}
+
+.influencer-name {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.influencer-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.follower-count {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.niche-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.niche-tag {
+  background: var(--color-surface-alt);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.bid-amount-container {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.bid-amount {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+}
+
+.recommended-badge {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.bid-message {
+  background: var(--color-surface-alt);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  border-left: 2px solid var(--color-border);
+}
+
+.bid-message p {
+  margin: 0;
+  font-style: italic;
+}
+
+.bid-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.bid-actions button {
+  width: auto;
+  min-width: 120px;
+}
+
+.decline-btn {
+  color: var(--color-text-secondary);
+}
+
+.decline-btn:hover {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: var(--color-error-border);
+}
+
+@media (max-width: 560px) {
+  .bid-influencer-info {
+    flex-wrap: wrap;
+  }
+  .bid-amount-container {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+}

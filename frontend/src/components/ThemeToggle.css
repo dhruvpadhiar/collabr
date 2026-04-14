@@ -1,0 +1,30 @@
+.theme-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  transition: all var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-primary);
+}
+
+.theme-toggle .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 300ms ease;
+}
+
+/* Add a subtle rotation on swap if wanted, or just standard */
+.theme-toggle .icon-container.rotate {
+  transform: rotate(360deg);
+}

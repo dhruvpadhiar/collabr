@@ -1,0 +1,29 @@
+.otp-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.otp-group input {
+  width: 52px;
+  height: 56px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  color: var(--color-text);
+  outline: none;
+  font-family: var(--font-heading);
+}
+
+.otp-group input:focus {
+  border-color: var(--color-border-focus);
+}
+
+.otp-group input.filled {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}

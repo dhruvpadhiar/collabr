@@ -1,18 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import api from '../api';
 
 const CATEGORIES = [
-  'Restaurant/Cafe',
-  'Cloud Kitchen',
-  'Event/Concert',
-  'D2C Brand',
-  'App/SaaS',
-  'Gym/Wellness',
-  'Retail/Salon',
-  'Real Estate',
-  'EdTech',
-  'Other',
+  'Restaurant/Cafe', 'Cloud Kitchen', 'Event/Concert', 'D2C Brand',
+  'App/SaaS', 'Gym/Wellness', 'Retail/Salon', 'Real Estate', 'EdTech', 'Other',
 ];
 
 const FOOD_CATEGORIES = ['Restaurant/Cafe', 'Cloud Kitchen'];
@@ -29,74 +22,34 @@ export default function SignupBusiness() {
   }, [navigate]);
 
   const [form, setForm] = useState({
-    businessName: '',
-    businessCategory: '',
-    city: '',
-    phone: '',
-    email: '',
-    password: '',
-    verificationValue: '',
-    // optional
-    websiteUrl: '',
-    socialPlatform: '',
-    socialAccountLink: '',
-    businessDescription: '',
+    businessName: '', businessCategory: '', city: '',
+    phone: '', email: '', password: '', verificationValue: '',
+    websiteUrl: '', socialPlatform: '', socialAccountLink: '', businessDescription: '',
   });
 
   const isFoodCategory = FOOD_CATEGORIES.includes(form.businessCategory);
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    setSuccess('');
+    setError(''); setSuccess('');
 
-    // --- Frontend Validation ---
-    if (!form.businessName.trim() || form.businessName.length < 2) {
-      return setError('Business name must be at least 2 characters.');
-    }
-    if (!form.businessCategory) {
-      return setError('Please select a business category.');
-    }
-    if (!form.city.trim()) {
-      return setError('City is required.');
-    }
-    const phoneRegex = /^\+?[0-9]{10,15}$/;
-    if (!phoneRegex.test(form.phone.replace(/[\s-]/g, ''))) {
-      return setError('Please enter a valid phone number (10-15 digits).');
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(form.email)) {
-      return setError('Please enter a valid email address.');
-    }
-    if (form.password.length < 6) {
-      return setError('Password must be at least 6 characters.');
-    }
-    if (!form.verificationValue.trim()) {
-      return setError(`Please provide your ${isFoodCategory ? 'FSSAI URL' : 'GST Number'}.`);
-    }
-    // --- End Validation ---
+    if (!form.businessName.trim() || form.businessName.length < 2) return setError('Business name must be at least 2 characters.');
+    if (!form.businessCategory) return setError('Please select a business category.');
+    if (!form.city.trim()) return setError('City is required.');
+    if (!/^\+?[0-9]{10,15}$/.test(form.phone.replace(/[\s-]/g, ''))) return setError('Enter a valid phone number.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return setError('Enter a valid email address.');
+    if (form.password.length < 6) return setError('Password must be at least 6 characters.');
+    if (!form.verificationValue.trim()) return setError(`Provide your ${isFoodCategory ? 'FSSAI URL' : 'GST Number'}.`);
 
     setLoading(true);
-
     try {
       const payload = {
-        businessName: form.businessName,
-        businessCategory: form.businessCategory,
-        city: form.city,
-        phone: form.phone,
-        email: form.email,
-        password: form.password,
-        verificationDocument: {
-          type: isFoodCategory ? 'fssai' : 'gst',
-          value: form.verificationValue,
-        },
+        businessName: form.businessName, businessCategory: form.businessCategory,
+        city: form.city, phone: form.phone, email: form.email, password: form.password,
+        verificationDocument: { type: isFoodCategory ? 'fssai' : 'gst', value: form.verificationValue },
       };
-
-      // Include optional fields if filled
       if (form.websiteUrl) payload.websiteUrl = form.websiteUrl;
       if (form.socialPlatform) payload.socialPlatform = form.socialPlatform;
       if (form.socialAccountLink) payload.socialAccountLink = form.socialAccountLink;
@@ -106,11 +59,7 @@ export default function SignupBusiness() {
       setSuccess('Account created! Redirecting to login…');
       setTimeout(() => navigate('/login'), 1500);
     } catch (err) {
-      const msg =
-        err.response?.data?.message ||
-        err.response?.data?.errors?.map((e) => e.msg).join(', ') ||
-        'Something went wrong';
-      setError(msg);
+      setError(err.response?.data?.message || 'Something went wrong');
     } finally {
       setLoading(false);
     }
@@ -118,10 +67,14 @@ export default function SignupBusiness() {
 
   return (
     <div className="form-page">
-      <div className="form-card" style={{ maxWidth: 560 }}>
-        {/* Header */}
+      <motion.div 
+        className="form-card" 
+        style={{ maxWidth: 560 }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c5cfc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
           </svg>
@@ -133,7 +86,6 @@ export default function SignupBusiness() {
         {success && <div className="alert alert-success">{success}</div>}
 
         <form onSubmit={handleSubmit}>
-          {/* Required */}
           <div className="form-group">
             <label>Business Name</label>
             <input name="businessName" value={form.businessName} onChange={handleChange} placeholder="Acme Inc." required />
@@ -144,9 +96,7 @@ export default function SignupBusiness() {
               <label>Category</label>
               <select name="businessCategory" value={form.businessCategory} onChange={handleChange} required>
                 <option value="">Select…</option>
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
+                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div className="form-group">
@@ -168,27 +118,21 @@ export default function SignupBusiness() {
 
           <div className="form-group">
             <label>Password</label>
-            <input name="password" type="password" value={form.password} onChange={handleChange} placeholder="Min. 6 characters" required minLength={6} />
+            <input name="password" type="password" value={form.password} onChange={handleChange} placeholder="Min. 6 characters" required />
           </div>
 
-          {/* Verification — conditional */}
           {form.businessCategory && (
-            <div className="form-group">
-              <label>
-                {isFoodCategory ? 'FSSAI Certificate URL' : 'GST Number'}
-              </label>
+            <motion.div className="form-group" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}>
+              <label>{isFoodCategory ? 'FSSAI Certificate URL' : 'GST Number'}</label>
               <input
-                name="verificationValue"
-                value={form.verificationValue}
-                onChange={handleChange}
+                name="verificationValue" value={form.verificationValue} onChange={handleChange}
                 placeholder={isFoodCategory ? 'https://…certificate-link' : 'e.g. 22AAAAA0000A1Z5'}
                 required
               />
-            </div>
+            </motion.div>
           )}
 
-          {/* Optional */}
-          <p className="section-label">Optional — fill now or later</p>
+          <p className="section-label">Optional details</p>
 
           <div className="form-group">
             <label>Website URL</label>
@@ -219,7 +163,7 @@ export default function SignupBusiness() {
         <p className="form-footer">
           Already have an account? <Link to="/login">Log in</Link>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

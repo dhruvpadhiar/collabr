@@ -1,0 +1,55 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  color: var(--color-text-muted);
+}
+
+.star-rating.interactive .star-btn {
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.star-rating.interactive .star-btn:active {
+  transform: scale(0.85);
+}
+
+.star-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.star-icon.stroke {
+  fill: transparent;
+  stroke: currentColor;
+}
+
+.star-icon.fill {
+  fill: var(--star-color);
+  stroke: var(--star-color);
+  clip-path: polygon(0 0, var(--fill) 0, var(--fill) 100%, 0 100%);
+  transition: clip-path 0.2s ease;
+}
+
+.rating-number {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
