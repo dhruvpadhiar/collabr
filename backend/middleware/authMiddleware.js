@@ -43,3 +43,13 @@ export const protect = async (req, res, next) => {
       .json({ success: false, message: 'Not authorized — token invalid' });
   }
 };
+
+/**
+ * Restrict route to a specific user type ('Business' or 'Influencer').
+ */
+export const requireRole = (role) => (req, res, next) => {
+  if (req.userType !== role) {
+    return res.status(403).json({ success: false, message: `Access restricted to ${role} accounts` });
+  }
+  next();
+};

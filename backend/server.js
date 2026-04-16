@@ -3,6 +3,10 @@ import express from 'express';
 import cors from 'cors';
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
+import campaignRoutes from './routes/campaignRoutes.js';
+import bidRoutes from './routes/bidRoutes.js';
+import submissionRoutes from './routes/submissionRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 
 const app = express();
 
@@ -16,6 +20,10 @@ app.get('/', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/campaigns', campaignRoutes);
+app.use('/api/bids', bidRoutes);
+app.use('/api/submissions', submissionRoutes);
+app.use('/api/me', userRoutes);
 
 // --------------- Start ---------------
 const PORT = process.env.PORT || 5000;
